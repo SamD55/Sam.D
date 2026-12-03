@@ -55,8 +55,56 @@ nav button.on{background:var(--pr2);color:var(--pr);font-weight:800}
 nav button.on .ni{filter:none;opacity:1;transform:translateY(-1px) scale(1.12)}
 nav .nbd{position:absolute;top:1px;inset-inline-end:12%;background:var(--rd);color:#fff;border-radius:99px;font-size:11px;font-weight:700;padding:0 5px;min-width:17px;line-height:17px}
 nav .nbd:empty{display:none}
+/*R8-START*/
+:root{--sh:0 2px 14px rgba(10,80,120,.08);--sh2:0 12px 32px rgba(10,80,120,.18);--r:18px}
+html{scroll-behavior:smooth}*{scrollbar-width:thin}
+body{background:radial-gradient(900px 420px at 100% -8%,rgba(18,166,207,.16),transparent 62%),radial-gradient(800px 380px at -8% 105%,rgba(201,162,74,.12),transparent 60%),var(--bg);background-attachment:fixed}
+.hd{position:sticky;top:0;z-index:7;margin:-12px -12px 14px;padding:10px 16px;background:color-mix(in srgb,var(--bg) 84%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd)}
+.alert{top:92px;border-radius:14px}
+h3{font-size:19px;margin:18px 0 10px;display:flex;align-items:center;gap:8px}h3::before{content:"";flex:none;width:4px;height:18px;border-radius:3px;background:linear-gradient(var(--pr),#c9a24a)}
+.sheet h3::before{display:none}
+.card{border-radius:var(--r);box-shadow:var(--sh);transition:box-shadow .2s,transform .2s}
+input,select,textarea{padding:11px 12px;border-radius:12px;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--pr);box-shadow:0 0 0 3px rgba(10,143,184,.22)}
+button{border-radius:12px;font-weight:600;transition:filter .15s,transform .06s,box-shadow .15s}
+button:active{transform:scale(.97)}
+.chips button{padding:7px 14px}
+.cc{background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--pr2) 55%,var(--card)));border-top:3px solid var(--pr)}
+.cc.lw{border-top-color:var(--rd);background:var(--rd2)}
+.cc .ci,.cc>div:first-child{font-size:36px;line-height:1.2}
+@media(hover:hover){button:hover{filter:brightness(.97)}.pb:hover{filter:brightness(1.1)}.card:hover{box-shadow:var(--sh2)}.cc:hover{transform:translateY(-3px)}nav button:hover:not(.on){background:var(--pr2)}}
+@media(min-width:600px) and (max-width:899px){body{max-width:780px;margin:0 auto}}
+@media(min-width:900px){
+ body{padding:16px 28px 48px;padding-right:278px;font-size:16px}
+ .hd{margin:-16px -28px 20px;padding:12px 32px}
+ #main{max-width:1080px;margin:0 auto}
+ .alert{top:100px}
+ nav{top:0;bottom:0;left:auto;right:0;width:250px;flex-direction:column;justify-content:flex-start;gap:6px;padding:22px 14px;border-top:0;border-left:1px solid var(--bd);box-shadow:-8px 0 30px rgba(10,80,120,.08);background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--pr2) 45%,var(--card)));overflow-y:auto}
+ nav button{flex:none;flex-direction:row;justify-content:flex-start;gap:14px;padding:13px 16px;font-size:16px;text-align:right}
+ nav .ni{font-size:22px;filter:none;opacity:1}nav .nl{font-size:16px}
+ nav .nbd{position:static;margin-inline-start:auto}
+ nav button.on{box-shadow:inset -4px 0 0 var(--pr)}nav button.on .ni{transform:none}
+ .fab{left:32px;bottom:32px}
+ .toast{left:50%;right:auto;transform:translateX(-50%);width:min(520px,90vw);bottom:32px}
+ #modal,#cam{align-items:center;justify-content:center;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+ .sheet{width:min(660px,94vw);max-height:90vh;border-radius:22px;padding:22px 26px;box-shadow:var(--sh2)}
+ .grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}.grid.sz-s{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.grid.sz-l{grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
+ .tg{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}.tg.sz-s{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}.tg.sz-l{grid-template-columns:repeat(auto-fill,minmax(380px,1fr))}
+ .tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:12px;align-items:start}.tl .card{margin:0}.tl.sz-s{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}.tl.sz-l{grid-template-columns:1fr}.tl>h3,.tl>.mu,.tl>button{grid-column:1/-1}
+ .lc{max-width:440px;padding:28px}.lt .br b{font-size:58px}
+}
+
+.hd button{padding:7px 12px;font-size:14px;white-space:nowrap}
+#who{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;font-size:13px!important}
+.hd .br b{font-size:25px}.co{max-width:62vw}
+.grid .card,.tg .card{margin:0}
+.cc{padding:14px 6px;min-height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.alert{top:86px}.alert~.alert{position:static}
+
+@media(max-width:599px){#who{display:none}}
+/*R8-END*/
 </style></head><body>
-<header class="hd"><span class="br"><b>Sam.D</b><i>DEVELOP · v3.8</i><em class="co" id="co" dir="auto" onclick="coEdit()"></em></span><span id="who" class="mu" style="flex:1;margin:0 10px;font-size:14px"></span><button onclick="pwForm()">🔑</button> <button onclick="showLock()">🔒 خروج</button></header><div id="main"></div><div id="modal"></div><div id="cam"></div><div id="lock"></div>
+<header class="hd"><span class="br"><b>Sam.D</b><i>DEVELOP · v3.9</i><em class="co" id="co" dir="auto" onclick="coEdit()"></em></span><span id="who" class="mu" style="flex:1;margin:0 10px;font-size:14px"></span><button onclick="pwForm()">🔑</button> <button onclick="showLock()">🔒 خروج</button></header><div id="main"></div><div id="modal"></div><div id="cam"></div><div id="lock"></div>
 <button class="pb fab" id="fab" onclick="edit(0)">+</button>
 <nav><button data-t="inv" onclick="go('inv')"><i class="ni">📦</i><span class="nl">المخزون</span><span id="nb" class="nbd"></span></button><button data-t="sell" onclick="go('sell')"><i class="ni">🛒</i><span class="nl">بيع</span></button><button data-t="mv" onclick="go('mv')"><i class="ni">🔄</i><span class="nl">الحركة</span></button><button data-t="ord" onclick="go('ord')"><i class="ni">📦</i><span class="nl">طلبيات</span><span id="ob" class="nbd"></span></button><button data-t="rep" onclick="go('rep')"><i class="ni">📊</i><span class="nl">التقارير</span></button><button data-t="cnt" onclick="go('cnt')"><i class="ni">📋</i><span class="nl">جرد</span></button><button data-t="usr" onclick="go('usr')"><i class="ni">👥</i><span class="nl">الحسابات</span></button></nav>
 <script>
@@ -124,7 +172,7 @@ function delP(id){if(!isA())return;if(!delArm){delArm=1;$('#dbtn').textContent='
 const opts=()=>D.p.map(p=>`<option value="${p.id}">${nm(p)} (${tot(p)})</option>`).join('');
 const locs=sel=>AK().map(k=>`<option value="${k}" ${k===sel?'selected':''}>${L[k]}</option>`).join('');
 const none=()=>'<div class="card"><p>ضيف أصناف الأول من تبويب المخزون.</p></div>';
-function sell(){return sellBar()+sell0()+ordMv(sd)}
+function sell(){return sellBar()+sell0()}
 function sell0(){
  if(!D.p.length)return none();const ts=D.s.filter(s=>s.d===sd);
  return `${sMode==='inv'?invForm():`<div class="card"><h4>تسجيل بيع <small style="display:inline">📅 ${today()}</small></h4><label>باركود الصنف<div class="row"><input id="s_bc" inputmode="numeric" placeholder="امسح أو اكتب الباركود" oninput="pickBc(this.value,'s_p',fillAmt)"><button type="button" onclick="scan('s_bc')">📷</button></div></label><label>الصنف<select id="s_p" onchange="fillAmt()">${opts()}</select></label><div class="row"><label>من فين<select id="s_l">${sellLocs()}</select></label><label>الكمية<input id="s_q" type="number" inputmode="numeric" value="1" min="1" oninput="fillAmt()"></label></div><div class="row"><label>سعر القطعة (ج)<input id="s_up" type="number" inputmode="decimal" value="${D.p[0]&&D.p[0].price||''}" oninput="calc()"></label><label>الخصم<div class="row"><select id="s_dt" onchange="calc()"><option value="">بدون</option><option value="p">%</option><option value="a">ج</option></select><input id="s_dv" type="number" inputmode="decimal" oninput="calc()"></div></label></div><p class="msg" id="s_w" style="color:var(--rd)"></p><div class="card" style="text-align:center">الإجمالي: <b id="s_tt" style="font-size:22px">0</b> ج<input id="s_amt" type="hidden"></div><button class="pb big" onclick="doSell()">✅ سجّل البيع</button><p class="msg">${msg}</p></div>`}${dbar('s')}<h3>${sd===today()?'مبيعات النهارده':'مبيعات يوم '+sd} (${ts.length}) — ${ts.reduce((a,s)=>a+(s.a||0),0)} ج · ${ts.reduce((a,s)=>a+s.q,0)} قطعة</h3>`+(ts.length?'':'<p class="mu">لا توجد مبيعات في اليوم ده</p>')+ts.slice().reverse().map(s=>`<div class="card row sm"><span>${esc(s.n)} × <b>${s.q}</b><small>${S[s.l]} · ${s.a||0} ج${s.u?' · '+esc(s.u):''}${s.inv?' · 🧾 '+s.inv:''}${s.cn?' · '+esc(s.cn):''}${s.ed?' · معدّل':''}${s.lp&&s.up!==s.lp?' · ⚠️ سعر مختلف':''}${s.dt&&s.dv?' · خصم '+s.dv+(s.dt==='p'?'%':' ج'):''}</small></span><button onclick="sPrint(${s.t})" aria-label="طباعة">🖨</button> ${isA()?`<button onclick="eSale(${s.t})">✏️</button> <button onclick="undo(${s.t})">`:'<button hidden>'}↩︎ إلغاء</button></div>`).join('')}
