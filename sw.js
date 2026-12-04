@@ -1,4 +1,4 @@
-const C='samd-v40',F=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'],LIB='https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js';
+const C='samd-v41',F=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'],LIB='https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(async c=>{await c.addAll(F);try{await c.put(LIB,await fetch(new Request(LIB,{mode:'no-cors'})))}catch(x){}}));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;
